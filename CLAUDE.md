@@ -64,3 +64,12 @@ logo, stats figures, About text, 3 activities, breed names + photos, FAQ answers
 - Keep it simple. This is a fixed-scope ₹1,500 job; do not add sections or features beyond this brief.
 - Page must load fast on mobile data: check total page weight and Lighthouse performance before deploy.
 - Work step by step and confirm with me before deploying.
+
+## Final Revision Decisions – 6 Dec 2026
+- Header and footer use the larger logo and the name “Shri Ram Gaushala Trust, Balawadi”. The hero has no logo and fills the viewport with its video.
+- `assets/raw/hero-landscape.mp4` was inspected and found to be portrait (478 × 850) with audio, despite its filename. The higher-resolution `assets/raw/hero.MP4` was used instead and encoded as silent 1920 × 1920 H.264 in `assets/video/hero.mp4` (under 5 MB).
+- The About copy is the client-approved short paragraph. About photos are sourced from `assets/raw/about-1.jpeg` and `assets/raw/about-2.jpeg`, optimized as `assets/img/about-01.jpg` and `assets/img/about-02.jpg`. They are only used in About, with a face-preserving top focal point for the portrait image; mobile stacks them at 4:3 with rounded corners and captions below the photo area.
+- The new unused gallery photos were selected from raw cow photos and optimized to `assets/img/gallery/new-01.jpg` through `new-17.jpg`. Excluded raw files include the logo, member portraits/list image, breed and About photos, reviewer portraits, phone screenshots, event poster, hero files, and photos matching existing gallery frames.
+- Gallery carousel and expanded grid share the same 39 unique photo items. Gallery-only lightbox navigation avoids duplicated entries; portrait photos use a contained frame to preserve heads, faces, and horns.
+- Section headings use a consistent larger, bolder scale and normalized vertical spacing. The breed cards use a horizontal slider (three desktop cards, about one-and-a-half on mobile). Members has a green title band, two smaller leader portraits with designations below, and an alternating-shade Name | Designation table for all 11 members. Reviewer photos are circular.
+- Site-wide content images have lightly rounded corners. About images have no dark backing or letterbox bars; they overlap on desktop and stack full-width on mobile.

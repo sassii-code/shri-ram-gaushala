@@ -43,7 +43,16 @@ counters.forEach((counter) => countObserver.observe(counter));
 const lightbox = document.querySelector('.lightbox');
 const lightboxImage = lightbox.querySelector('img');
 const lightboxCaption = lightbox.querySelector('figcaption');
-const galleryButtons = [...document.querySelectorAll('[data-lightbox-src]')];
+const galleryCarousel = document.querySelector('.gallery-carousel');
+const galleryFullGrid = document.querySelector('.gallery-full-grid');
+
+galleryCarousel.querySelectorAll('.gallery-card').forEach((card) => {
+  const expandedCard = card.cloneNode(true);
+  expandedCard.classList.replace('gallery-card', 'gallery-photo');
+  galleryFullGrid.append(expandedCard);
+});
+
+const galleryButtons = [...galleryCarousel.querySelectorAll('[data-lightbox-src]')];
 let activePhotoIndex = 0;
 
 function showPhoto(index) {
@@ -60,6 +69,15 @@ galleryButtons.forEach((button, index) => {
     showPhoto(index);
     lightbox.showModal();
   });
+});
+
+galleryFullGrid.addEventListener('click', (event) => {
+  const clickedButton = event.target.closest('[data-lightbox-src]');
+  if (!clickedButton) return;
+  const index = galleryButtons.findIndex((button) => button.dataset.lightboxSrc === clickedButton.dataset.lightboxSrc);
+  if (index < 0) return;
+  showPhoto(index);
+  lightbox.showModal();
 });
 
 lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
@@ -83,10 +101,8 @@ lightbox.addEventListener('touchend', (event) => {
   showPhoto(activePhotoIndex + (swipeDistance < 0 ? 1 : -1));
 }, { passive: true });
 
-const galleryCarousel = document.querySelector('.gallery-carousel');
 const galleryPrev = document.querySelector('.gallery-prev');
 const galleryNext = document.querySelector('.gallery-next');
-const galleryFullGrid = document.querySelector('.gallery-full-grid');
 const galleryExpand = document.querySelector('.gallery-expand');
 
 if (galleryCarousel) {
