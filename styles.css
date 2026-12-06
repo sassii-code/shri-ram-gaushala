@@ -140,7 +140,7 @@ button { font: inherit; }
 .service-closing .paired-actions { grid-column: 2; grid-row: 1 / span 2; }
 
 .breeds-section { background: var(--paper-deep); }
-.breed-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; max-width: none; width: 100%; }
+.breed-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; max-width: none; width: 100%; }
 .breed-item { display:block; min-width:0; margin:0; }
 .breed-item img { display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; border-radius: 14px; }
 .breed-item p { margin: 9px 0 0; color: var(--green); font-family: var(--serif); font-size: 17px; font-weight: 600; }
@@ -491,7 +491,7 @@ button { font: inherit; }
 .gallery-next { right: -24px; }
 .gallery-full-grid {
   display: none;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 16px;
   margin-top: 28px;
 }
@@ -512,6 +512,7 @@ button { font: inherit; }
   .gallery-card { flex-basis: calc(83.333% - 8px); border-radius: 12px; }
   .gallery-arrow { display: none; }
   .gallery-full-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .gallery-full-grid .gallery-photo:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 5px); justify-self: center; }
 }
 
 /* UI audit final typography and spacing normalization */
