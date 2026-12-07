@@ -115,13 +115,25 @@
         <div class="section-heading heading-row">
           <div><p class="eyebrow">India's heritage <span></span> Know the breeds</p><h2>Know the Breeds</h2></div>
         </div>
-        <div class="breed-grid">
+        <div class="breed-controls" role="group" aria-label="Breed slider controls">
+          <button class="breed-arrow breed-prev" type="button" aria-label="Previous breed" aria-controls="breed-grid" disabled><span aria-hidden="true">←</span></button>
+          <button class="breed-arrow breed-next" type="button" aria-label="Next breed" aria-controls="breed-grid"><span aria-hidden="true">→</span></button>
+        </div>
+        <div class="breed-grid" id="breed-grid" role="region" aria-label="Six indigenous cattle breeds" tabindex="0">
           <article class="breed-item"><img src="assets/img/breed-gir.jpg" alt="Gir cow" loading="lazy" width="600" height="450"><p>Gir</p></article>
           <article class="breed-item"><img src="assets/img/breed-khillari.jpg" alt="Khillari cow" loading="lazy" width="600" height="450"><p>Khillari</p></article>
           <article class="breed-item"><img src="assets/img/breed-tharparkar.jpg" alt="Tharparkar cow" loading="lazy" width="600" height="450"><p>Tharparkar</p></article>
           <article class="breed-item"><img src="assets/img/breed-sahiwal.jpg" alt="Sahiwal cow" loading="lazy" width="600" height="450"><p>Sahiwal</p></article>
           <article class="breed-item"><img src="assets/img/breed-krishna-valley.jpg" alt="Krishna Valley cow" loading="lazy" width="600" height="450"><p>Krishna Valley</p></article>
           <article class="breed-item"><img src="assets/img/breed-punganur.jpg" alt="Punganur cow" loading="lazy" width="600" height="450"><p>Punganur</p></article>
+        </div>
+        <div class="breed-dots" role="group" aria-label="Choose a breed">
+          <button class="breed-dot" type="button" aria-label="Show Gir" aria-controls="breed-grid" aria-current="true"></button>
+          <button class="breed-dot" type="button" aria-label="Show Khillari" aria-controls="breed-grid"></button>
+          <button class="breed-dot" type="button" aria-label="Show Tharparkar" aria-controls="breed-grid"></button>
+          <button class="breed-dot" type="button" aria-label="Show Sahiwal" aria-controls="breed-grid"></button>
+          <button class="breed-dot" type="button" aria-label="Show Krishna Valley" aria-controls="breed-grid"></button>
+          <button class="breed-dot" type="button" aria-label="Show Punganur" aria-controls="breed-grid"></button>
         </div>
         <p class="breed-credit">Breed photos: Wikimedia Commons and others</p>
       </div>

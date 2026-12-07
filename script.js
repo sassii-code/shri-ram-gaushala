@@ -124,3 +124,47 @@ if (galleryExpand && galleryFullGrid) {
     galleryExpand.innerHTML = expanded ? 'View Full Gallery <span aria-hidden="true">↓</span>' : 'Show Less <span aria-hidden="true">↑</span>';
   });
 }
+
+const breedTrack = document.querySelector('#breed-grid');
+
+if (breedTrack) {
+  const breedSection = document.querySelector('#breeds');
+  const breedCards = [...breedTrack.querySelectorAll('.breed-item')];
+  const breedDots = [...breedSection.querySelectorAll('.breed-dot')];
+  const previousBreed = breedSection.querySelector('.breed-prev');
+  const nextBreed = breedSection.querySelector('.breed-next');
+
+  const activeBreedIndex = () => {
+    const trackLeft = breedTrack.getBoundingClientRect().left + breedTrack.clientLeft;
+    return breedCards.reduce((closestIndex, card, index) => {
+      const closestDistance = Math.abs(breedCards[closestIndex].getBoundingClientRect().left - trackLeft);
+      const distance = Math.abs(card.getBoundingClientRect().left - trackLeft);
+      return distance < closestDistance ? index : closestIndex;
+    }, 0);
+  };
+
+  const updateBreedControls = () => {
+    const activeIndex = activeBreedIndex();
+    previousBreed.disabled = activeIndex === 0;
+    nextBreed.disabled = activeIndex === breedCards.length - 1;
+    breedDots.forEach((dot, index) => {
+      if (index === activeIndex) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+  };
+
+  const showBreed = (index) => {
+    const card = breedCards[index];
+    if (!card) return;
+    const trackLeft = breedTrack.getBoundingClientRect().left + breedTrack.clientLeft;
+    const left = breedTrack.scrollLeft + card.getBoundingClientRect().left - trackLeft;
+    breedTrack.scrollTo({ left, behavior: 'auto' });
+    updateBreedControls();
+  };
+
+  previousBreed.addEventListener('click', () => showBreed(activeBreedIndex() - 1));
+  nextBreed.addEventListener('click', () => showBreed(activeBreedIndex() + 1));
+  breedDots.forEach((dot, index) => dot.addEventListener('click', () => showBreed(index)));
+  breedTrack.addEventListener('scroll', updateBreedControls, { passive: true });
+  updateBreedControls();
+}
